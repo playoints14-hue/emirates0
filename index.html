@@ -7,7 +7,7 @@
   <title>Emirates | আপডেট চলছে</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,600&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --red-deep: #43131a;
@@ -17,11 +17,10 @@
       --gold-hi: #e0bd5c;
       --gold-cream: #f1dfa3;
       --ink: #ffffff;
-      --ink-soft: rgba(255, 255, 255, 0.72);
+      --ink-soft: rgba(255, 255, 255, 0.74);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body { height: 100%; }
 
     body {
@@ -34,16 +33,15 @@
       color: var(--ink);
       font-family: 'Hanken Grotesk', 'Anek Bangla', system-ui, sans-serif;
       background:
-        radial-gradient(circle at 85% 8%, rgba(228, 216, 185, 0.32), rgba(228, 216, 185, 0) 55%),
-        linear-gradient(135deg, var(--red-deep) 0%, var(--red) 55%, var(--gold) 100%);
+        radial-gradient(circle at 85% 8%, rgba(228, 216, 185, 0.28), rgba(228, 216, 185, 0) 55%),
+        linear-gradient(160deg, var(--red-deep) 0%, var(--red) 55%, #6b0a14 80%, var(--gold) 100%);
       padding:
-        calc(28px + env(safe-area-inset-top, 0px))
+        calc(26px + env(safe-area-inset-top, 0px))
         24px
         calc(24px + env(safe-area-inset-bottom, 0px));
       overflow: hidden;
     }
 
-    /* হালকা সোনালি সূক্ষ্ম রেখা, প্রফেশনাল টাচ */
     body::before {
       content: "";
       position: absolute;
@@ -55,6 +53,7 @@
 
     .top, .center, .bottom { position: relative; z-index: 1; width: 100%; }
 
+    /* উপরের বার: সাইটের নাম */
     .top {
       display: flex;
       align-items: center;
@@ -65,39 +64,21 @@
       animation: rise 0.8s 0.05s ease forwards;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { font-size: 24px; font-weight: 800; letter-spacing: 0.2px; color: var(--gold-hi); }
 
-    .brand b {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      color: var(--gold-hi);
-    }
-
-    .brand i {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 17px;
-      color: var(--gold-cream);
-      border-left: 1px solid rgba(230, 199, 103, 0.45);
-      padding-left: 12px;
-    }
-
-    .status {
-      font-size: 12px;
+    .pill {
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold-cream);
-      background: rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(230, 199, 103, 0.35);
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(230, 199, 103, 0.4);
       padding: 6px 12px;
       border-radius: 999px;
     }
 
+    /* মাঝখানের অংশ */
     .center {
       display: flex;
       flex-direction: column;
@@ -105,10 +86,10 @@
       text-align: center;
     }
 
-    .loader {
+    .emblem {
       position: relative;
-      width: 232px;
-      height: 232px;
+      width: 190px;
+      height: 190px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -116,38 +97,70 @@
       animation: rise 0.9s 0.15s ease forwards;
     }
 
-    .track {
+    .emblem .track {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(230, 199, 103, 0.35);
     }
 
-    .ring {
+    .emblem .ring {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, #d8c698 200deg, #ffffff 340deg, rgba(255,255,255,0) 360deg);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-              mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-      animation: spin 1s linear infinite;
+      background: conic-gradient(from 0deg, rgba(224,189,92,0) 0deg, #e0bd5c 200deg, #fff6d6 340deg, rgba(224,189,92,0) 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: spin 1.6s linear infinite;
     }
 
-    .mark {
-      width: 150px;
-      height: auto;
-      filter: drop-shadow(0 6px 10px rgba(54, 16, 21, 0.4));
-      animation: pulse 1.6s ease-in-out infinite;
+    .monogram {
+      position: relative;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 104px;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff6d6 0%, #e0bd5c 60%, #bf9230 100%);
+      -webkit-background-clip: text;
+              background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 14px rgba(40, 6, 12, 0.45));
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+
+    .wordmark {
+      margin-top: 30px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #e0bd5c, #fff6d6, #e0bd5c);
+      -webkit-background-clip: text;
+              background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-left: 8px; /* letter-spacing এর ডান দিকের ফাঁক ঠিক করতে */
+      opacity: 0;
+      animation: rise 0.8s 0.3s ease forwards;
+    }
+
+    .divider {
+      margin-top: 14px;
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-hi), transparent);
+      opacity: 0;
+      animation: rise 0.8s 0.4s ease forwards;
     }
 
     .title {
-      margin-top: 36px;
+      margin-top: 22px;
       font-family: 'Anek Bangla', sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink);
       opacity: 0;
-      animation: rise 0.8s 0.35s ease forwards;
+      animation: rise 0.8s 0.45s ease forwards;
     }
 
     .sub {
@@ -158,18 +171,18 @@
       line-height: 1.7;
       color: var(--ink-soft);
       opacity: 0;
-      animation: rise 0.8s 0.45s ease forwards;
+      animation: rise 0.8s 0.55s ease forwards;
     }
 
     .progress {
-      margin-top: 26px;
-      width: 180px;
+      margin-top: 24px;
+      width: 160px;
       height: 3px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       overflow: hidden;
       opacity: 0;
-      animation: rise 0.8s 0.55s ease forwards;
+      animation: rise 0.8s 0.65s ease forwards;
     }
 
     .progress::after {
@@ -178,7 +191,7 @@
       width: 40%;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #d8c698, #ffffff);
+      background: linear-gradient(90deg, #e0bd5c, #fff6d6);
       animation: slide 1.4s ease-in-out infinite;
     }
 
@@ -189,11 +202,11 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      font-size: 12px;
-      letter-spacing: 0.6px;
+      font-family: 'Anek Bangla', sans-serif;
+      font-size: 13px;
       color: var(--ink-soft);
       opacity: 0;
-      animation: rise 0.8s 0.65s ease forwards;
+      animation: rise 0.8s 0.75s ease forwards;
     }
 
     .bottom .dot {
@@ -205,9 +218,9 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @keyframes pulse {
+    @keyframes breathe {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(0.95); }
+      50% { transform: scale(0.96); }
     }
 
     @keyframes slide {
@@ -222,25 +235,24 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-      .top, .loader, .title, .sub, .progress, .bottom { opacity: 1; }
+      .top, .emblem, .wordmark, .divider, .title, .sub, .progress, .bottom { opacity: 1; }
     }
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <b>Emirates</b>
-      <i>Dashboard</i>
-    </div>
-    <span class="status">Maintenance</span>
+    <div class="brand">Emirates</div>
+    <span class="pill">Maintenance</span>
   </header>
 
   <main class="center">
-    <div class="loader">
+    <div class="emblem">
       <div class="track"></div>
       <div class="ring"></div>
-      <svg class="mark" viewBox="180 205 660 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="slSw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d8c698"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="slTx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8e6e5"/></linearGradient></defs><path d="M205 585 C130 400 330 235 585 238 C665 239 725 252 770 272 C585 262 395 322 315 462 C285 512 245 560 205 585 Z" fill="url(#slSw)"/><polygon points="790.0,218.0 801.6,246.0 831.8,248.4 808.8,268.1 815.9,297.6 790.0,281.8 764.1,297.6 771.2,268.1 748.2,248.4 778.4,246.0" fill="#fff"/><path d="M320.8 642.7C377.9 642.7 412.7 618.1 420.1 573.4C425.7 539.2 409.1 515.1 361.0 504.4L343.2 500.4C322.7 495.9 314.6 489.7 316.5 478.9C318.1 469.0 327.7 461.7 346.6 461.7C366.4 461.7 374.4 470.3 373.1 485.0H431.8C438.8 440.8 405.9 411.4 351.3 411.4C297.7 411.4 258.9 440.3 252.0 483.2C246.1 518.5 267.1 538.3 305.6 546.8L327.5 551.6C351.6 556.9 359.4 563.3 357.8 573.4C356.0 584.6 344.2 592.5 324.6 592.5C301.0 592.5 289.1 581.4 291.5 560.7H233.4C224.3 617.3 262.0 642.7 320.8 642.7Z M426.4 640.0H487.6L498.6 573.1H532.5C584.0 573.1 623.5 542.8 631.5 494.4C639.5 446.2 611.2 414.5 561.0 414.5H463.8ZM506.5 525.6 516.8 463.5H538.3C559.9 463.5 571.0 474.9 567.6 494.4C564.4 513.5 549.6 525.6 528.0 525.6Z M623.7 640.0H776.0L784.1 590.7H693.0L722.2 414.5H661.1Z" fill="url(#slTx)"/></svg>
+      <span class="monogram">E</span>
     </div>
+    <div class="wordmark">Emirates</div>
+    <div class="divider"></div>
     <h1 class="title">সাইটটি আপডেট হচ্ছে</h1>
     <p class="sub">আমরা নতুন ফিচার ও উন্নতি যুক্ত করছি। কিছুক্ষণের মধ্যেই আবার ফিরে আসবে, অপেক্ষার জন্য ধন্যবাদ।</p>
     <div class="progress"></div>
